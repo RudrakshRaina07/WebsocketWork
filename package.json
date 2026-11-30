@@ -1,0 +1,24 @@
+{
+  "name": "websocketwork",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RudrakshRaina07/WebsocketWork.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/RudrakshRaina07/WebsocketWork/issues"
+  },
+  "homepage": "https://github.com/RudrakshRaina07/WebsocketWork#readme",
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}
