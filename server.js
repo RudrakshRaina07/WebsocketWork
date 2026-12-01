@@ -18,6 +18,9 @@ wsServer.on("connection", (websocket) => {
 
     websocket.on('message', (data) => {
         console.log(`Websocket message received: ${data.toString()}`);
+        wsServer.clients.forEach((client) => {
+            client.send(data.toString())
+        })
     })
 })
 

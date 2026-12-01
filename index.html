@@ -14,11 +14,21 @@
 <script>
     const messageInput = document.getElementById('message-input')
     const sendMessageButton = document.getElementById('message-send')
+    const messageContainer = document.getElementById('message-container')
 
     const {port} = window.location
     const connection = new WebSocket(`ws://localhost:${port}`)
 
     connection.onopen = () => {
+        connection.onmessage = (message) => {
+            const rawData = message.data
+            const parseData = JSON.parse(rawData)
+            const text = parseData.message                     
+
+            const li = document.createElement('li')
+            li.innerText = text
+            messageContainer.appendChild(li)
+        }
         sendMessageButton.addEventListener('click', (e) => {
             const value = messageInput.value;
             connection.send(JSON.stringify({message: value}))
